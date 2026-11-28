@@ -8,6 +8,8 @@ their JSON tags:
 - `catalog`: the Marketplace, which a Server publishes and an Agent reads
   before installing a Plugin.
 - `l10n`: text carried in every supported language, used by all three.
+- `redact`: the masking of private keys in a Plugin's output, which the Agent
+  and the Server both apply.
 
 The JSON tag is the contract, not the Go identifier. This module depends on
 nothing outside the standard library, so it can be audited quickly.
@@ -23,7 +25,10 @@ what a Plugin author must get right is:
   answer rides stdout as JSON; stderr is for the Plugin's own diagnostics and is
   never parsed. `deploy` has no answer document: exit 0 means the Certificate
   is installed, anything else that it is not, and stdout is what happened, for
-  a person to read.
+  a person to read. Its stderr is for what a person should look at: the
+  administrators are notified of whatever a successful run wrote there. A
+  command that reports success on stderr has those lines written to stdout by
+  the Plugin.
 - **Its version and the contract's.** `describe` reports the Plugin's own
   version and the contract version it was built against. The Agent installs a
   Plugin only from the catalog, after checking the artifact's SHA-256 against
@@ -54,8 +59,8 @@ released apart from the Agent that runs it, so these rules hold from the first
 release on.
 
 1. **One version for the whole module**, its release tag, a semantic version
-   that starts at `v0.1.0`. `wire`, `plugincontract` and `l10n` move together,
-   since `wire` carries types of the other two.
+   that starts at `v0.1.0`. Every package moves with it, since they
+   carry each other's types.
 2. **What a version change means.** While at `0.x`, a breaking change moves the
    minor number and anything else the patch number. From `1.0.0` on, a
    breaking change moves the major number, an addition the minor number and a

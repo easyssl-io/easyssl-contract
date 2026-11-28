@@ -35,7 +35,7 @@ import (
 // `plugincontract` and `l10n` share; README.md says what moves it. A constant,
 // because importers compile it with no build flags; scripts/release.sh tags
 // only this version.
-const ContractVersion = "0.2.3"
+const ContractVersion = "0.2.4"
 
 // PreviousBreakingVersion is the breaking version before ContractVersion's,
 // which a build still speaks to: a Server still answers an Agent built against
@@ -394,9 +394,16 @@ func Code(s string) string {
 
 // OpDeploy answers with the process itself: exit 0 means the Certificate is
 // installed, anything else means it is not, stdout is what happened for a
-// person to read, and stderr is diagnostics. There is no response document,
-// because one could contradict the exit status. A Plugin that worked while the
-// install did not says so in its own output.
+// person to read, and stderr is what a person should look at: the
+// Organization's administrators are notified of whatever a successful run wrote
+// there. The exit status alone still says whether the Certificate is installed,
+// and the Agent parses neither stream. There is no response document, because
+// one could contradict the exit status. A Plugin that worked while the install
+// did not says so in its own output.
+//
+// Many programs report success on stderr, as `nginx -t` does. The Plugin that
+// runs one knows those lines and writes them to stdout; every other line stays
+// on the stream it came from, so a message nobody anticipated is seen.
 //
 // A Plugin that must one day report structured facts about what it changed
 // gets a channel for them with a new contract version, which the Agent uses

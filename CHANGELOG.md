@@ -4,6 +4,13 @@ Every release of `easyssl-contract`, newest first. What a version number
 promises is in [README.md](README.md#versioning); `scripts/release.sh` tags
 no version this file has no entry for.
 
+## 0.2.4
+
+- `redact`: the masking of private keys in a Plugin's output, moved from the
+  Agent so that the Server applies the same one.
+- `plugincontract`: `deploy`'s stderr is for what a person should look at, and
+  the administrators are notified of what a successful run wrote there.
+
 ## 0.2.3
 
 - `plugincontract`: `RelocateRequest.note`, a line of text the Plugin leaves
