@@ -77,7 +77,8 @@ type DeploymentResult struct {
 // (plugincontract.DeployRequest.PrivateKeyPem), which never crosses to the
 // Server.
 //
-// Output is redacted of private keys and bounded by the Agent, because a Plugin
+// Output is redacted of private keys and bounded by the Agent, and redacted
+// again by the Server before it is stored (package redact), because a Plugin
 // that echoes its request or dumps its environment on failure is how a key
 // reaches its own output.
 type PluginRun struct {
