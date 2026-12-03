@@ -66,6 +66,18 @@ const (
 	// RouteAgentDeploymentResult is the Agent's terminal report for a
 	// Deployment, write-once.
 	RouteAgentDeploymentResult = "/agent/deployments/{id}/result"
+	// RouteAgentEncryptionPasswords lists the Organization's Encryption
+	// passwords by fingerprint and name (GET), and records one an Agent has
+	// just generated (POST). It answers nothing about which Agents have each.
+	RouteAgentEncryptionPasswords = "/agent/encryption-passwords"
+	// RouteAgentEncryptedKey is where the Agent reads the work of a key-sharing
+	// command, "{id}" being Command.RefID. It answers only an Agent that holds
+	// what the command needs: the key and the password to encrypt, the password
+	// to retrieve.
+	RouteAgentEncryptedKey = "/agent/encrypted-keys/{id}"
+	// RouteAgentEncryptedKeyResult is where the Agent submits the Encrypted key
+	// it built, or says why it could not encrypt or decrypt one.
+	RouteAgentEncryptedKeyResult = "/agent/encrypted-keys/{id}/result"
 )
 
 // Path is route with its "{id}" placeholder replaced by id, path-escaped, so

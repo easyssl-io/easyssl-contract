@@ -1,5 +1,5 @@
 {
-  "contractVersion": "0.2.4",
+  "contractVersion": "0.2.5",
   "version": "0.0.1",
   "description": {
     "en": "Installs Certificates into nginx.",
