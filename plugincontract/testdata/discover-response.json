@@ -64,6 +64,7 @@
           "value": "/etc/letsencrypt/live/example.org/privkey.pem"
         }
       ],
+      "referencesTruncated": true,
       "warnings": [
         {
           "en": "`/etc/letsencrypt/archive/example.org/fullchain2.pem` is in certbot's directory `/etc/letsencrypt`, so easySSL does not deploy there. Run `sudo easyssl-agent migrate` to move it out.",

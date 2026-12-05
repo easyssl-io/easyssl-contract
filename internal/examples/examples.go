@@ -80,6 +80,7 @@ func Discover() plugincontract.DiscoverResponse {
 				{Setting: "ssl_certificate", File: "/etc/nginx/sites-enabled/example.org", Line: 9, Value: "/etc/letsencrypt/live/example.org/fullchain.pem"},
 				{Setting: "ssl_certificate_key", File: "/etc/nginx/sites-enabled/example.org", Line: 10, Value: "/etc/letsencrypt/live/example.org/privkey.pem"},
 			},
+			ReferencesTruncated: true,
 			Warnings: []l10n.Text{{
 				"en": "`/etc/letsencrypt/archive/example.org/fullchain2.pem` is in certbot's directory `/etc/letsencrypt`, so easySSL does not deploy there. Run `sudo easyssl-agent migrate` to move it out.",
 				"es": "`/etc/letsencrypt/archive/example.org/fullchain2.pem` está en el directorio de certbot `/etc/letsencrypt`, así que easySSL no despliega ahí. Ejecuta `sudo easyssl-agent migrate` para sacarlo de ahí.",
