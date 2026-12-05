@@ -13,7 +13,7 @@
       "id": "nginx",
       "sha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
       "describe": {
-        "contractVersion": "0.2.4",
+        "contractVersion": "0.2.5",
         "version": "0.0.1",
         "description": {
           "en": "Installs Certificates into nginx.",
@@ -85,7 +85,7 @@
         ]
       },
       "discover": {
-        "contractVersion": "0.2.4",
+        "contractVersion": "0.2.5",
         "discoveredTargets": [
           {
             "settings": {
@@ -184,6 +184,11 @@
       "spkiSha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
       "keyType": "ec_p256",
       "createdAt": "2026-11-07T12:00:00Z"
+    }
+  ],
+  "encryptionPasswords": [
+    {
+      "fingerprint": "3f9a1c2b07e455d0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718"
     }
   ]
 }

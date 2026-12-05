@@ -90,7 +90,35 @@ func TestMessages(t *testing.T) {
 				SPKISHA256: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08", KeyType: wire.KeyTypeECP256,
 				CreatedAt: time.Date(2026, 11, 7, 12, 0, 0, 0, time.UTC),
 			}},
+			EncryptionPasswords: []wire.EncryptionPasswordInfo{{Fingerprint: "3f9a1c2b07e455d0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718"}},
 		},
+		"encryption-passwords-response": wire.EncryptionPasswordsResponse{EncryptionPasswords: []wire.EncryptionPassword{
+			{Fingerprint: "3f9a1c2b07e455d0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718", Name: "web-servers"},
+			// Deactivated in the web console, for a suspected exposure.
+			{Fingerprint: "c2d4e6f80a1b3c5d7e9f0a2b4c6d8e0f1a3b5c7d9e1f2a4b6c8d0e2f4a6b8c0d", Name: "old-cluster", Deactivated: true},
+		}},
+		"encryption-password-registration": wire.EncryptionPasswordRegistration{
+			Fingerprint: "3f9a1c2b07e455d0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718", Name: "web-servers",
+		},
+		"commands-response-sharing": wire.CommandsResponse{Commands: []wire.Command{
+			{ID: "cmd-cccccccccccccc", Type: wire.CommandEncryptKey, RefID: "enk-aaaaaaaaaaaaaa"},
+			{ID: "cmd-dddddddddddddd", Type: wire.CommandRetrieveEncryptedKey, RefID: "enk-aaaaaaaaaaaaaa"},
+		}},
+		"encrypted-key-work": wire.EncryptedKeyWork{
+			KeySPKISHA256:                 "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+			EncryptionPasswordFingerprint: "3f9a1c2b07e455d0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+		},
+		// A retrieval carries the Encrypted key; its first octet is the version.
+		"encrypted-key-work-retrieval": wire.EncryptedKeyWork{
+			KeySPKISHA256:                 "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+			EncryptionPasswordFingerprint: "3f9a1c2b07e455d0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718",
+			EncryptedKey:                  "AVRoaXMgaXMgbm90IGEgcmVhbCBFbmNyeXB0ZWQga2V5",
+		},
+		"encrypted-key-result": wire.EncryptedKeyResult{EncryptedKey: "AVRoaXMgaXMgbm90IGEgcmVhbCBFbmNyeXB0ZWQga2V5"},
+		"encrypted-key-result-failed": wire.EncryptedKeyResult{Error: l10n.Text{
+			"en": "The Encrypted key could not be decrypted with this Encryption password.",
+			"es": "La Clave cifrada no se pudo descifrar con esta Contraseña de cifrado.",
+		}},
 	})
 }
 

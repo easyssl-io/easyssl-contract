@@ -30,6 +30,8 @@ func TestEncodingRules(t *testing.T) {
 		wire.CSRWork{}, wire.CSRSubmission{},
 		wire.DeploymentWork{}, wire.DeploymentResult{}, wire.PluginRun{}, wire.OutputChunk{},
 		wire.Inventory{}, wire.PluginInventory{}, wire.KeyInfo{},
+		wire.EncryptionPasswordInfo{}, wire.EncryptionPassword{}, wire.EncryptionPasswordsResponse{}, wire.EncryptionPasswordRegistration{},
+		wire.EncryptedKeyWork{}, wire.EncryptedKeyResult{},
 		plugincontract.SettingDeclaration{}, plugincontract.DescribeResponse{}, plugincontract.DiscoverResponse{},
 		plugincontract.DiscoveredTarget{}, plugincontract.DiscoveredCertificate{}, plugincontract.ExtraDatum{},
 		plugincontract.DeployRequest{}, plugincontract.Reference{}, plugincontract.RelocateRequest{}, plugincontract.Move{},

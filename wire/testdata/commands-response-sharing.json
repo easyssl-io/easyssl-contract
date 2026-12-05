@@ -1,0 +1,14 @@
+{
+  "commands": [
+    {
+      "id": "cmd-cccccccccccccc",
+      "type": "encrypt_key",
+      "refId": "enk-aaaaaaaaaaaaaa"
+    },
+    {
+      "id": "cmd-dddddddddddddd",
+      "type": "retrieve_encrypted_key",
+      "refId": "enk-aaaaaaaaaaaaaa"
+    }
+  ]
+}

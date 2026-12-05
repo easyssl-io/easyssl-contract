@@ -4,6 +4,16 @@ Every release of `easyssl-contract`, newest first. What a version number
 promises is in [README.md](README.md#versioning); `scripts/release.sh` tags
 no version this file has no entry for.
 
+## 0.2.5
+
+- `wire`: sharing a private key between Agents through Encryption passwords
+  the Server never receives. The inventory lists the host's Encryption
+  passwords by fingerprint (`encryptionPasswords`);
+  `/agent/encryption-passwords` lists the Organization's and records a new
+  one; the commands `encrypt_key` and `retrieve_encrypted_key` and the routes
+  `/agent/encrypted-keys/{id}` and `/agent/encrypted-keys/{id}/result` carry
+  Encrypted keys, whose format `EncryptedKeyVersion` names.
+
 ## 0.2.4
 
 - `redact`: the masking of private keys in a Plugin's output, moved from the

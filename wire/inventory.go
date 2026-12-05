@@ -28,6 +28,10 @@ type Inventory struct {
 	// Server removes it with everything it reported.
 	Plugins []PluginInventory `json:"plugins"`
 	Keys    []KeyInfo         `json:"keys"`
+	// EncryptionPasswords is every Encryption password installed on the host,
+	// by fingerprint. An Agent older than this field sends none, which is the
+	// truth: it cannot hold one.
+	EncryptionPasswords []EncryptionPasswordInfo `json:"encryptionPasswords"`
 }
 
 // PluginInventory is one installed Plugin as the host sees it now: which bytes
