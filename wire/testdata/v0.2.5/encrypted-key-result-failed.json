@@ -1,0 +1,6 @@
+{
+  "error": {
+    "en": "The Encrypted key could not be decrypted with this Encryption password.",
+    "es": "La Clave cifrada no se pudo descifrar con esta Contraseña de cifrado."
+  }
+}
