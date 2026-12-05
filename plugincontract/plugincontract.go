@@ -35,7 +35,7 @@ import (
 // `plugincontract` and `l10n` share; README.md says what moves it. A constant,
 // because importers compile it with no build flags; scripts/release.sh tags
 // only this version.
-const ContractVersion = "0.2.5"
+const ContractVersion = "0.2.6"
 
 // PreviousBreakingVersion is the breaking version before ContractVersion's,
 // which a build still speaks to: a Server still answers an Agent built against
@@ -124,6 +124,16 @@ const (
 // RelocateSince is the contract version that added OpRelocate and the
 // references and warnings of a discovered Target.
 const RelocateSince = "0.2.0"
+
+// ReferencesTruncatedSince is the contract version that added
+// DiscoveredTarget.ReferencesTruncated and raised MaxReferences from
+// LegacyMaxReferences. An older Plugin cut its references at
+// LegacyMaxReferences without saying so, so a list of that length from it
+// may be incomplete.
+const (
+	ReferencesTruncatedSince = "0.2.6"
+	LegacyMaxReferences      = 100
+)
 
 // AtLeast reports whether version v is min or later, comparing MAJOR.MINOR.PATCH
 // and ignoring anything after `+`. A version that does not parse is never at
@@ -283,6 +293,10 @@ type DiscoveredTarget struct {
 	// Plugin that reads no configuration. Added in RelocateSince; an older
 	// Plugin sends none.
 	References []Reference `json:"references"`
+	// ReferencesTruncated says References holds only the first MaxReferences
+	// the Plugin found, so a move that changes only them would miss the rest.
+	// Added in ReferencesTruncatedSince.
+	ReferencesTruncated bool `json:"referencesTruncated,omitempty"`
 	// Warnings say why this installation point is not suggested as a Target:
 	// one with any warning is reported, so a reader sees what was found, but
 	// never offered. Per language, in the Markdown subset. The Agent adds its
@@ -485,8 +499,9 @@ const (
 	MaxSettings = 64
 	// MaxDiscoveredTargets bounds the Targets one discover answer reports.
 	MaxDiscoveredTargets = 200
-	// MaxReferences bounds the references of one discovered Target.
-	MaxReferences = 100
+	// MaxReferences bounds the references of one discovered Target; a Plugin
+	// that finds more sends the first MaxReferences and ReferencesTruncated.
+	MaxReferences = 200
 )
 
 // ValidateDescribe checks a whole describe answer, ValidateSettings included:

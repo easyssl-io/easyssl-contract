@@ -4,6 +4,14 @@ Every release of `easyssl-contract`, newest first. What a version number
 promises is in [README.md](README.md#versioning); `scripts/release.sh` tags
 no version this file has no entry for.
 
+## 0.2.6
+
+- `plugincontract`: `MaxReferences` is 200, up from 100, and a discovered
+  Target's `referencesTruncated` says a Plugin found more references than it
+  sends, so the Agent refuses to move a certificate whose list is incomplete.
+  A Plugin built against an earlier version cut its list at 100 silently
+  (`LegacyMaxReferences`, `ReferencesTruncatedSince`).
+
 ## 0.2.5
 
 - `wire`: sharing a private key between Agents through Encryption passwords
