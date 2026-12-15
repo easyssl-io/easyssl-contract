@@ -2,7 +2,8 @@
 # Tests scripts/release.sh in a throwaway clone of this repository, so nothing
 # here is ever tagged: a release needs its CHANGELOG.md entry, follows
 # ContractVersion, keeps a decodable copy of every pinned example, and a
-# breaking change must be recorded in PreviousBreakingVersion. The clone takes no tags and the test uses versions
+# PreviousBreakingVersion must name the breaking version before each release's,
+# patch releases included. The clone takes no tags and the test uses versions
 # 0.901 and 0.902, which no real release reaches, so it passes whatever this
 # repository has released.
 set -eu
@@ -55,6 +56,15 @@ expect 0 "a breaking change recorded" scripts/release.sh 0.902.0
 
 set_const ContractVersion 0.902.1
 entry 0.902.1
+set_const PreviousBreakingVersion ""
+expect 1 "a patch release that clears PreviousBreakingVersion" scripts/release.sh 0.902.1
+set_const PreviousBreakingVersion 0.900
+expect 1 "a patch release that changes PreviousBreakingVersion" scripts/release.sh 0.902.1
+set_const PreviousBreakingVersion 0.901
+expect 0 "a patch release that keeps PreviousBreakingVersion" scripts/release.sh 0.902.1
+
+set_const ContractVersion 0.902.2
+entry 0.902.2
 echo x >> README.md
-expect 1 "a working tree with changes" scripts/release.sh 0.902.1
+expect 1 "a working tree with changes" scripts/release.sh 0.902.2
 exit "$fail"
