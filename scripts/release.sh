@@ -8,9 +8,11 @@
 #    VERSION is ContractVersion in plugincontract/plugincontract.go: the
 #    constant is the version every build of this module reports, so the tag
 #    follows it, never the reverse.
-# 2. Refuses a breaking-version change that PreviousBreakingVersion does not
-#    record: when VERSION's breaking version differs from the last release's,
-#    PreviousBreakingVersion must name the last release's.
+# 2. Refuses a PreviousBreakingVersion other than the breaking version of the
+#    newest earlier release whose breaking version differs from VERSION's, on
+#    every release, patch releases included: one that cleared or changed it
+#    would refuse Agents and Plugins its predecessors still accept. Before the
+#    first breaking change there is no such release, and nothing is checked.
 # 3. Copies the current examples of every package whose test pins them with
 #    contracttest.Messages to `<package>/testdata/v<VERSION>/`. Those copies
 #    never change afterwards: each later build must still decode them.
@@ -39,10 +41,11 @@ previous_breaking=$(const PreviousBreakingVersion)
 
 # breaking VERSION: 0.<minor> while the major number is 0, the major after.
 breaking() { echo "$1" | awk -F. '{ print ($1 == "0") ? "0." $2 : $1 }'; }
-last=$(git tag --list 'v[0-9]*' | sed 's/^v//' | grep -Ev -- '-' | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)
-if [ -n "$last" ] && [ "$(breaking "$last")" != "$(breaking "$version")" ] &&
-  [ "$previous_breaking" != "$(breaking "$last")" ]; then
-  echo "v$version breaks v$last, so PreviousBreakingVersion must be \"$(breaking "$last")\", not \"$previous_breaking\"" >&2
+previous=$({ git tag --list 'v[0-9]*' | sed 's/^v//' | grep -Ev -- '-'; echo "$version"; } |
+  sort -u -t. -k1,1n -k2,2n -k3,3n | awk -v v="$version" '$0 == v { stop = 1 } !stop { print }' |
+  while read -r r; do breaking "$r"; done | grep -vxF "$(breaking "$version")" | tail -n 1)
+if [ -n "$previous" ] && [ "$previous_breaking" != "$previous" ]; then
+  echo "the breaking version before v$version's is $previous, so PreviousBreakingVersion must be \"$previous\", not \"$previous_breaking\"" >&2
   exit 1
 fi
 
