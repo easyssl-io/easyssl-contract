@@ -35,7 +35,7 @@ import (
 // `plugincontract` and `l10n` share; README.md says what moves it. A constant,
 // because importers compile it with no build flags; scripts/release.sh tags
 // only this version.
-const ContractVersion = "0.2.7"
+const ContractVersion = "0.2.8"
 
 // PreviousBreakingVersion is the breaking version before ContractVersion's,
 // which a build still speaks to: a Server still answers an Agent built against
@@ -110,6 +110,14 @@ const (
 	// that happens on the host happens inside this one call. It is named for the
 	// Deployment record and not "install", which already names installing the
 	// Agent, a Plugin and the systemd unit.
+	//
+	// When the Agent must stop it early (its time is up, the Agent is
+	// stopping, a person pressed Ctrl+C), it sends SIGTERM to the Plugin's
+	// process alone, and kills the Plugin's whole process group 30 seconds
+	// later. A Plugin that changed the host uses those seconds to put back
+	// what it changed, then exits non-zero; Go's default for SIGTERM, ending
+	// at once, leaves the host as the signal found it. The same holds for
+	// OpRelocate.
 	OpDeploy = "deploy"
 	// OpRelocate points the configuration the Plugin reads at other files: it
 	// replaces, in each reference the request names, the path as written with
@@ -127,9 +135,10 @@ const RelocateSince = "0.2.0"
 
 // ReferencesTruncatedSince is the contract version that added
 // DiscoveredTarget.ReferencesTruncated and raised MaxReferences from
-// LegacyMaxReferences. An older Plugin cut its references at
-// LegacyMaxReferences without saying so, so a list of that length from it
-// may be incomplete.
+// LegacyMaxReferences.
+//
+// Deprecated: nothing reads them any more, with ReferencesTruncated; they go
+// at the next breaking release.
 const (
 	ReferencesTruncatedSince = "0.2.6"
 	LegacyMaxReferences      = 100
@@ -264,7 +273,10 @@ type DiscoverResponse struct {
 	// DiscoveredTargets are the installation points the Plugin found on the
 	// host, reported as observations: what the Server makes of each, an offer
 	// to add a Target or the host's account of a Target that exists, is the
-	// Server's decision. Empty for a Plugin that inspects nothing.
+	// Server's decision. Empty for a Plugin that inspects nothing. A Plugin
+	// reports every one it found, whole, the most important first: an Agent
+	// leaves out the ones that break MaxDiscoveredTargets, MaxReferences or its
+	// own bound on the answer's size, from the end, and says so in a warning.
 	DiscoveredTargets []DiscoveredTarget `json:"discoveredTargets"`
 	// Warnings are what discovery saw and could not report as a discovered
 	// Target, each per language and in the Markdown subset, shown on the Agent
@@ -293,9 +305,12 @@ type DiscoveredTarget struct {
 	// Plugin that reads no configuration. Added in RelocateSince; an older
 	// Plugin sends none.
 	References []Reference `json:"references"`
-	// ReferencesTruncated says References holds only the first MaxReferences
-	// the Plugin found, so a move that changes only them would miss the rest.
-	// Added in ReferencesTruncatedSince.
+	// ReferencesTruncated said References held only the first MaxReferences
+	// the Plugin found.
+	//
+	// Deprecated: a Plugin reports every reference it finds, and an Agent
+	// leaves out an installation point with more than MaxReferences, so
+	// nothing sets or reads it any more. It goes at the next breaking release.
 	ReferencesTruncated bool `json:"referencesTruncated,omitempty"`
 	// Warnings say why this installation point is not suggested as a Target:
 	// one with any warning is reported, so a reader sees what was found, but
@@ -503,8 +518,9 @@ var settingKey = regexp.MustCompile(SettingKeyPattern)
 
 // The bounds on a Plugin's answers. They are part of the contract, checked by
 // the Agent before it reports a Plugin and by the Server when the report
-// arrives, so a Plugin past one is refused on the host, where it shows as
-// unobserved, rather than on the Server.
+// arrives. A describe answer past one is refused on the host, where the Plugin
+// shows as unobserved, rather than on the Server; a discover answer is
+// trimmed to them on the host instead (DiscoverResponse.DiscoveredTargets).
 const (
 	// MaxVersionBytes bounds a describe answer's version.
 	MaxVersionBytes = 64
@@ -512,8 +528,7 @@ const (
 	MaxSettings = 64
 	// MaxDiscoveredTargets bounds the Targets one discover answer reports.
 	MaxDiscoveredTargets = 200
-	// MaxReferences bounds the references of one discovered Target; a Plugin
-	// that finds more sends the first MaxReferences and ReferencesTruncated.
+	// MaxReferences bounds the references of one discovered Target.
 	MaxReferences = 200
 )
 
