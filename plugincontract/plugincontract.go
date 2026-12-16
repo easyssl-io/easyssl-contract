@@ -110,6 +110,14 @@ const (
 	// that happens on the host happens inside this one call. It is named for the
 	// Deployment record and not "install", which already names installing the
 	// Agent, a Plugin and the systemd unit.
+	//
+	// When the Agent must stop it early (its time is up, the Agent is
+	// stopping, a person pressed Ctrl+C), it sends SIGTERM to the Plugin's
+	// process alone, and kills the Plugin's whole process group 30 seconds
+	// later. A Plugin that changed the host uses those seconds to put back
+	// what it changed, then exits non-zero; Go's default for SIGTERM, ending
+	// at once, leaves the host as the signal found it. The same holds for
+	// OpRelocate.
 	OpDeploy = "deploy"
 	// OpRelocate points the configuration the Plugin reads at other files: it
 	// replaces, in each reference the request names, the path as written with
