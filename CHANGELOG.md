@@ -4,6 +4,12 @@ Every release of `easyssl-contract`, newest first. What a version number
 promises is in [README.md](README.md#versioning); `scripts/release.sh` tags
 no version this file has no entry for.
 
+## 0.2.7
+
+- `plugincontract`: `ShellQuote` makes one POSIX shell word of a value, the
+  quoting the Agent and the Plugins use for every command built from a path
+  or name read from the host.
+
 ## 0.2.6
 
 - `plugincontract`: `MaxReferences` is 200, up from 100, and a discovered

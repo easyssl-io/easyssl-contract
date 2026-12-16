@@ -35,7 +35,7 @@ import (
 // `plugincontract` and `l10n` share; README.md says what moves it. A constant,
 // because importers compile it with no build flags; scripts/release.sh tags
 // only this version.
-const ContractVersion = "0.2.6"
+const ContractVersion = "0.2.7"
 
 // PreviousBreakingVersion is the breaking version before ContractVersion's,
 // which a build still speaks to: a Server still answers an Agent built against
@@ -395,6 +395,19 @@ type DeployRequest struct {
 	// Settings is the resolved value of every setting this Plugin declares,
 	// decided Server-side; the Plugin trusts it and resolves nothing itself.
 	Settings map[string]string `json:"settings"`
+}
+
+// ShellQuote makes one POSIX shell word of s: a word made only of characters
+// no shell treats specially is left as it is, so a usual command still reads
+// as one would type it; anything else is single-quoted, with each `'` written
+// as `'\''`. A path or name read from a host can hold a space, which would
+// split it, or a `;` or `$(...)`, which would run when the command is pasted
+// or executed, so every value put into a command for `sh` goes through it.
+func ShellQuote(s string) string {
+	if s != "" && strings.Trim(s, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_./-@:+,=") == "" {
+		return s
+	}
+	return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'"
 }
 
 // Code sets s as a code span in the Markdown subset, or leaves it as it is
