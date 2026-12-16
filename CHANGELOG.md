@@ -4,6 +4,14 @@ Every release of `easyssl-contract`, newest first. What a version number
 promises is in [README.md](README.md#versioning); `scripts/release.sh` tags
 no version this file has no entry for.
 
+## 0.2.8
+
+- `plugincontract`: `ReferencesTruncated` is deprecated. The Agent now trims
+  a `discover` answer that is too large to whole installation points itself,
+  so a Plugin no longer trims or flags its list.
+- `plugincontract`: how the Agent stops a `deploy` or `relocate`: `SIGTERM`,
+  then, 30 seconds later, the whole process group.
+
 ## 0.2.7
 
 - `plugincontract`: `ShellQuote` makes one POSIX shell word of a value, the
