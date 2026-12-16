@@ -397,6 +397,19 @@ type DeployRequest struct {
 	Settings map[string]string `json:"settings"`
 }
 
+// ShellQuote makes one POSIX shell word of s: a word made only of characters
+// no shell treats specially is left as it is, so a usual command still reads
+// as one would type it; anything else is single-quoted, with each `'` written
+// as `'\''`. A path or name read from a host can hold a space, which would
+// split it, or a `;` or `$(...)`, which would run when the command is pasted
+// or executed, so every value put into a command for `sh` goes through it.
+func ShellQuote(s string) string {
+	if s != "" && strings.Trim(s, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_./-@:+,=") == "" {
+		return s
+	}
+	return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'"
+}
+
 // Code sets s as a code span in the Markdown subset, or leaves it as it is
 // when it holds a backtick, which no code span can contain.
 func Code(s string) string {
