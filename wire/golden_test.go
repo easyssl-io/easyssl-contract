@@ -32,6 +32,10 @@ func TestMessages(t *testing.T) {
 			Status: wire.AgentStatusActive, DisplayName: "web-01", AgentID: "agnt-x2nfigyipdlpv5",
 			OrganizationName: "Northwind", OrganizationID: "org-northwindaaaaaa",
 		},
+		"agent-certificates": wire.AgentCertificates{
+			Deployed: []wire.CertificateName{{ID: "crt-aaaaaaaaaaaaaa", PrimaryName: "www.example.com"}, {ID: "crt-bbbbbbbbbbbbbb", PrimaryName: "example.com"}},
+			Pausing:  []wire.CertificateName{{ID: "crt-aaaaaaaaaaaaaa", PrimaryName: "www.example.com"}},
+		},
 		"checkin-request": wire.CheckinRequest{InventoryFingerprint: "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5"},
 		"checkin-response": wire.CheckinResponse{
 			Status: wire.AgentStatusActive, DisplayName: "web-01", NextPollSeconds: 30, ReportInventory: true, PendingCommands: 1,

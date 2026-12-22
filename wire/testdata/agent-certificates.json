@@ -1,0 +1,18 @@
+{
+  "deployed": [
+    {
+      "id": "crt-aaaaaaaaaaaaaa",
+      "primaryName": "www.example.com"
+    },
+    {
+      "id": "crt-bbbbbbbbbbbbbb",
+      "primaryName": "example.com"
+    }
+  ],
+  "pausing": [
+    {
+      "id": "crt-aaaaaaaaaaaaaa",
+      "primaryName": "www.example.com"
+    }
+  ]
+}

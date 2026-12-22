@@ -33,6 +33,11 @@ const (
 	// operator's call in the web console, never something a host can do to
 	// its own record.
 	RouteAgentMe = "/agent/me"
+	// RouteAgentMeCertificates answers what deactivating this Agent reaches
+	// (AgentCertificates), which an uninstalling Agent shows before it asks. A
+	// Server built before 0.2.9 has no such route and answers 404: the Agent
+	// then says it could not read them, and never that there are none.
+	RouteAgentMeCertificates = "/agent/me/certificates"
 	// RouteAgentInventory is where an Agent PUTs its whole host inventory,
 	// replacing what the Server holds for it. Sent only when the check-in
 	// answers that the Server wants it (CheckinResponse.ReportInventory), so
