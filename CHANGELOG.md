@@ -12,6 +12,9 @@ no version this file has no entry for.
 - `wire`: `Inventory.AutoUpdate` says whether the host updates its Agent and
   Plugins by itself and how its last update ended (`UpdateRun`). An Agent that
   cannot sends none.
+- `catalog`: `PluralCommandsSince`, the first contract version whose Agents
+  have the commands `plugins` and `encryption-passwords`, renamed from
+  `plugin` and `encryption-password`.
 
 ## 0.2.8
 
