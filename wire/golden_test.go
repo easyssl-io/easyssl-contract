@@ -32,6 +32,10 @@ func TestMessages(t *testing.T) {
 			Status: wire.AgentStatusActive, DisplayName: "web-01", AgentID: "agnt-x2nfigyipdlpv5",
 			OrganizationName: "Northwind", OrganizationID: "org-northwindaaaaaa",
 		},
+		"agent-certificates": wire.AgentCertificates{
+			Deployed: []wire.CertificateName{{ID: "crt-aaaaaaaaaaaaaa", PrimaryName: "www.example.com"}, {ID: "crt-bbbbbbbbbbbbbb", PrimaryName: "example.com"}},
+			Pausing:  []wire.CertificateName{{ID: "crt-aaaaaaaaaaaaaa", PrimaryName: "www.example.com"}},
+		},
 		"checkin-request": wire.CheckinRequest{InventoryFingerprint: "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5"},
 		"checkin-response": wire.CheckinResponse{
 			Status: wire.AgentStatusActive, DisplayName: "web-01", NextPollSeconds: 30, ReportInventory: true, PendingCommands: 1,
@@ -91,6 +95,13 @@ func TestMessages(t *testing.T) {
 				CreatedAt: time.Date(2026, 11, 7, 12, 0, 0, 0, time.UTC),
 			}},
 			EncryptionPasswords: []wire.EncryptionPasswordInfo{{Fingerprint: "3f9a1c2b07e455d0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718"}},
+			AutoUpdate: &wire.AutoUpdate{Enabled: true, Last: &wire.UpdateRun{
+				FinishedAt: time.Date(2026, 12, 22, 3, 41, 7, 0, time.UTC), Outcome: wire.UpdateRolledBack,
+				Detail: l10n.Text{
+					"en": "The service did not stay up on Agent 0.3.0, so the previous build (0.2.16) is back.",
+					"es": "El servicio no se mantuvo activo con el Agente 0.3.0, así que se restauró la versión anterior (0.2.16).",
+				},
+			}},
 		},
 		"encryption-passwords-response": wire.EncryptionPasswordsResponse{EncryptionPasswords: []wire.EncryptionPassword{
 			{Fingerprint: "3f9a1c2b07e455d0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718", Name: "web-servers"},

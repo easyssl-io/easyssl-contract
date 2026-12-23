@@ -53,6 +53,11 @@ type Response struct {
 // against an older one is updated by running the installer again.
 const AgentUpdateSince = "0.2.1"
 
+// PluralCommandsSince is the first contract version whose Agents name their
+// commands `plugins` and `encryption-passwords`; an Agent built against an
+// older one has only `plugin` and `encryption-password`.
+const PluralCommandsSince = "0.2.9"
+
 // Agent is the Agent build a Server hands out: its version, and one artifact
 // per platform it holds a build for, each served at RouteAgentArtifact.
 type Agent struct {

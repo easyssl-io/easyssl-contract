@@ -146,6 +146,23 @@ type RegistrationStatus struct {
 	OrganizationID   string `json:"organizationId,omitempty"`
 }
 
+// AgentCertificates is what deactivating or removing an Agent reaches. A
+// Certificate can be in both lists.
+type AgentCertificates struct {
+	// Deployed are the Certificates its Targets serve.
+	Deployed []CertificateName `json:"deployed"`
+	// Pausing are the ones that renew automatically and no other active Agent is
+	// linked to: without this Agent they stop renewing and being told about.
+	Pausing []CertificateName `json:"pausing"`
+}
+
+// CertificateName is enough to name a Certificate: its public id, `crt-…`, and
+// its primary name.
+type CertificateName struct {
+	ID          string `json:"id"`
+	PrimaryName string `json:"primaryName"`
+}
+
 // CheckinResponse reports the current status, the display name the web console
 // shows, and the next poll cadence (short while pending, longer once active).
 type CheckinResponse struct {

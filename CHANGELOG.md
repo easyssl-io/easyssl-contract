@@ -4,6 +4,18 @@ Every release of `easyssl-contract`, newest first. What a version number
 promises is in [README.md](README.md#versioning); `scripts/release.sh` tags
 no version this file has no entry for.
 
+## 0.2.9
+
+- `wire`: `GET /agent/me/certificates` (`RouteAgentMeCertificates`) answers
+  the Certificates that deactivating the Agent reaches, `AgentCertificates`,
+  so an uninstall can name them before it asks.
+- `wire`: `Inventory.AutoUpdate` says whether the host updates its Agent and
+  Plugins by itself and how its last update ended (`UpdateRun`). An Agent that
+  cannot sends none.
+- `catalog`: `PluralCommandsSince`, the first contract version whose Agents
+  have the commands `plugins` and `encryption-passwords`, renamed from
+  `plugin` and `encryption-password`.
+
 ## 0.2.8
 
 - `plugincontract`: `ReferencesTruncated` is deprecated. The Agent now trims
