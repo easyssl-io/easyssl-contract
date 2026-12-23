@@ -9,6 +9,9 @@ no version this file has no entry for.
 - `wire`: `GET /agent/me/certificates` (`RouteAgentMeCertificates`) answers
   the Certificates that deactivating the Agent reaches, `AgentCertificates`,
   so an uninstall can name them before it asks.
+- `wire`: `Inventory.AutoUpdate` says whether the host updates its Agent and
+  Plugins by itself and how its last update ended (`UpdateRun`). An Agent that
+  cannot sends none.
 
 ## 0.2.8
 

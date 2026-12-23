@@ -191,5 +191,16 @@
     {
       "fingerprint": "3f9a1c2b07e455d0a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718"
     }
-  ]
+  ],
+  "autoUpdate": {
+    "enabled": true,
+    "last": {
+      "finishedAt": "2026-12-22T03:41:07Z",
+      "outcome": "rolled_back",
+      "detail": {
+        "en": "The service did not stay up on Agent 0.3.0, so the previous build (0.2.16) is back.",
+        "es": "El servicio no se mantuvo activo con el Agente 0.3.0, así que se restauró la versión anterior (0.2.16)."
+      }
+    }
+  }
 }

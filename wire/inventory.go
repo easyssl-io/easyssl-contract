@@ -32,6 +32,41 @@ type Inventory struct {
 	// by fingerprint. An Agent older than this field sends none, which is the
 	// truth: it cannot hold one.
 	EncryptionPasswords []EncryptionPasswordInfo `json:"encryptionPasswords"`
+	// AutoUpdate is whether this host updates its Agent and Plugins by itself
+	// and how its last update ended. Absent from an Agent that cannot.
+	AutoUpdate *AutoUpdate `json:"autoUpdate,omitempty"`
+}
+
+// AutoUpdate is the host's own setting and record. Only the host changes
+// either: nothing the Server answers turns automatic updates on or off.
+type AutoUpdate struct {
+	Enabled bool `json:"enabled"`
+	// Last is absent until an update has run.
+	Last *UpdateRun `json:"last,omitempty"`
+}
+
+// How an update ended. A later Agent may send another, so an unknown one is
+// shown by its Detail and never refused.
+const (
+	// UpdateCurrent: the host already had every build the Server offers.
+	UpdateCurrent = "current"
+	// UpdateUpdated: every build was replaced and the new Agent stayed up.
+	UpdateUpdated = "updated"
+	// UpdateFailed: nothing was replaced, or, as Detail then says, the previous
+	// builds could not be put back.
+	UpdateFailed = "failed"
+	// UpdateRolledBack: the new Agent did not stay up and the previous builds
+	// are back. They are not tried again until the Server offers others.
+	UpdateRolledBack = "rolled_back"
+)
+
+// UpdateRun is one update, automatic or run by hand.
+type UpdateRun struct {
+	FinishedAt time.Time `json:"finishedAt"`
+	Outcome    string    `json:"outcome"`
+	// Detail is what was updated, or why it was not, in every language; absent
+	// for UpdateCurrent.
+	Detail l10n.Text `json:"detail,omitempty"`
 }
 
 // PluginInventory is one installed Plugin as the host sees it now: which bytes
