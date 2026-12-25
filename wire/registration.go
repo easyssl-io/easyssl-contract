@@ -173,6 +173,13 @@ type CheckinResponse struct {
 	// its next check-in rather than staying wrong until it re-registers.
 	OrganizationName string `json:"organizationName,omitempty"`
 	OrganizationID   string `json:"organizationId,omitempty"`
+	// AgentCommand is the command an Agent of this Organization is installed
+	// with where its Users sign in (ValidAgentCommand). A reinstall compares it
+	// with the one its installer brings, to tell its own brand, whose name the
+	// host may take, from another one, which it refuses. Answered only to the
+	// installer's own check-in, the one with no InventoryFingerprint; absent,
+	// the host keeps the command it has.
+	AgentCommand string `json:"agentCommand,omitempty"`
 	// ReportInventory asks the Agent to PUT its host inventory now: the
 	// fingerprint it sent differs from the one stored, or the Server holds no
 	// inventory for it at all, which is every Agent's first check-in after a
