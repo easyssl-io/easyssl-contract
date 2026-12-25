@@ -4,6 +4,7 @@
   "nextPollSeconds": 30,
   "organizationName": "Northwind",
   "organizationId": "org-northwindaaaaaa",
+  "agentCommand": "northwind-agent",
   "reportInventory": true,
   "pendingCommands": 1
 }

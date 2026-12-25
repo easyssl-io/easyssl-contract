@@ -39,7 +39,7 @@ func TestMessages(t *testing.T) {
 		"checkin-request": wire.CheckinRequest{InventoryFingerprint: "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5"},
 		"checkin-response": wire.CheckinResponse{
 			Status: wire.AgentStatusActive, DisplayName: "web-01", NextPollSeconds: 30, ReportInventory: true, PendingCommands: 1,
-			OrganizationName: "Northwind", OrganizationID: "org-northwindaaaaaa",
+			OrganizationName: "Northwind", OrganizationID: "org-northwindaaaaaa", AgentCommand: "northwind-agent",
 		},
 		"error-response": wire.ErrorResponse{
 			Code: wire.CodeContractUnsupported, Params: map[string]string{"version": "0.0.1"},

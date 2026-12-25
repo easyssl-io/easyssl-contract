@@ -4,6 +4,19 @@ Every release of `easyssl-contract`, newest first. What a version number
 promises is in [README.md](README.md#versioning); `scripts/release.sh` tags
 no version this file has no entry for.
 
+## 0.2.10
+
+- `wire`: an Agent can be installed under another command than
+  `easyssl-agent`, which is now `DefaultAgentCommand`. `ValidAgentCommand` and
+  `ValidProductName` say which names it may have, `AgentCommandAt` reads the
+  one a host reports, and
+  `CheckinResponse.AgentCommand` answers the installer's check-in with the one
+  the Agent's Organization uses.
+- `wire`: the install command's variables no longer name easySSL:
+  `REGISTRATION_KEY`, `REACTIVATION_TOKEN`, `AGENT_NAME`, `AGENT_LANG` and
+  `AGENT_PLUGINS`. `InstallerEnv` reads them and the names they had, which keep
+  working.
+
 ## 0.2.9
 
 - `wire`: `GET /agent/me/certificates` (`RouteAgentMeCertificates`) answers
